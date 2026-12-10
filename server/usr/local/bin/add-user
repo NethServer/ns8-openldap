@@ -89,9 +89,9 @@ fi
     printf 'gidNumber: %d\n' "${ngid}"
     printf 'homeDirectory: /home/%s\n' "${user}"
     if [ -n "${ldif_display_name}" ]; then
-        ldif_cn=$(echo -n "${display_name}" | awk '{print $1}' | base64 -w 0)
+        ldif_cn=$(echo -n "${display_name}" | awk '{printf "%s", $1}' | base64 -w 0)
         printf 'cn:: %s\n' "${ldif_cn}"
-        ldif_sn=$(echo -n "${display_name}" | awk '{$1=""; print $0}' | base64 -w 0)
+        ldif_sn=$(echo -n "${display_name}" | awk '{cn=$1; $1=""; sub(/^ +/, ""); printf "%s", ($0 != "" ? $0 : cn)}' | base64 -w 0)
         printf 'sn:: %s\n' "${ldif_sn}"
         printf 'displayName:: %s\n' "${ldif_display_name}"
     else

@@ -5,15 +5,30 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 #
 
-import agent
+import os
 import json
 import sys
 import subprocess
 
+LDAP_NO_SUCH_OBJECT = 32
+
 request = json.load(sys.stdin)
 user = request['user']
+domsuffix = os.environ['LDAP_SUFFIX']
+
+# A missing user is a client error: reply without failing the handler
+testexists_cmd = ['podman', 'exec', 'openldap', 'ldapsearch', '-Q', '-LLL',
+                  '-s', 'base', '-b', f'uid={user},ou=People,{domsuffix}', 'dn']
+proc = subprocess.run(testexists_cmd, stdout=subprocess.DEVNULL,
+                      stderr=subprocess.DEVNULL)
+if proc.returncode == LDAP_NO_SUCH_OBJECT:
+    json.dump({"status": "failure", "message": "user_not_found"}, fp=sys.stdout)
+    sys.exit(0)
 
 removeuser_cmd = ['podman', 'exec', 'openldap', 'remove-user', user]
-subprocess.run(removeuser_cmd, stdout=sys.stderr, check=True, text=True)
+proc = subprocess.run(removeuser_cmd, stdout=sys.stderr, text=True)
+if proc.returncode != 0:
+    json.dump({"status": "failure", "message": "error_unknown"}, fp=sys.stdout)
+    sys.exit(1)
 
 json.dump({"status": "success", "message": "user_removed"}, fp=sys.stdout)

@@ -17,6 +17,7 @@ group = request['group']
 proc = subprocess.run(['podman', 'exec', 'openldap', 'remove-group', group],
                       capture_output=True, text=True)
 if proc.returncode == 0:
+    print(proc.stdout + proc.stderr, file=sys.stderr, end='')
     json.dump({"status": "success", "message": "group_removed"}, fp=sys.stdout)
 elif proc.returncode == LDAP_NO_SUCH_OBJECT:
     json.dump({"status": "failure", "message": "group_not_found"}, fp=sys.stdout)

@@ -93,14 +93,14 @@ Remove imported.group
     Should Contain    ${output}    "message":"group_removed"
 
 Remove missing user replies user_not_found
-    ${output}  ${error}  ${rc} =  Execute Command    curl -s -w '\\nHTTP_CODE=%{http_code}' -H "Authorization: Bearer ${TOKEN}" -H 'Content-type: application/json' --data '{"user":"imported.user"}' -k https://127.0.0.1/users-admin/${DOMAIN}/api/remove-user    return_rc=1  return_stderr=True
+    ${output}  ${error}  ${rc} =  Execute Command    curl -s -w '\\nHTTP_CODE=\%{http_code}' -H "Authorization: Bearer ${TOKEN}" -H 'Content-type: application/json' --data '{"user":"imported.user"}' -k https://127.0.0.1/users-admin/${DOMAIN}/api/remove-user    return_rc=1  return_stderr=True
     Should Be Equal As Integers    ${rc}    0
     Should Contain    ${output}    HTTP_CODE=200
     Should Contain    ${output}    "status":"failure"
     Should Contain    ${output}    "message":"user_not_found"
 
 Remove missing group replies group_not_found
-    ${output}  ${error}  ${rc} =  Execute Command    curl -s -w '\\nHTTP_CODE=%{http_code}' -H "Authorization: Bearer ${TOKEN}" -H 'Content-type: application/json' --data '{"group":"imported.group"}' -k https://127.0.0.1/users-admin/${DOMAIN}/api/remove-group    return_rc=1  return_stderr=True
+    ${output}  ${error}  ${rc} =  Execute Command    curl -s -w '\\nHTTP_CODE=\%{http_code}' -H "Authorization: Bearer ${TOKEN}" -H 'Content-type: application/json' --data '{"group":"imported.group"}' -k https://127.0.0.1/users-admin/${DOMAIN}/api/remove-group    return_rc=1  return_stderr=True
     Should Be Equal As Integers    ${rc}    0
     Should Contain    ${output}    HTTP_CODE=200
     Should Contain    ${output}    "status":"failure"

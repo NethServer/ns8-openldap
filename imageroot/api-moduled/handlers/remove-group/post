@@ -5,15 +5,23 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 #
 
-import agent
 import json
 import sys
 import subprocess
 
+LDAP_NO_SUCH_OBJECT = 32
+
 request = json.load(sys.stdin)
 group = request['group']
 
-removegroup_cmd = ['podman', 'exec', 'openldap', 'remove-group', group]
-subprocess.run(removegroup_cmd, stdout=sys.stderr, check=True, text=True)
-
-json.dump({"status": "success", "message": "group_removed"}, fp=sys.stdout)
+proc = subprocess.run(['podman', 'exec', 'openldap', 'remove-group', group],
+                      capture_output=True, text=True)
+if proc.returncode == 0:
+    print(proc.stdout + proc.stderr, file=sys.stderr, end='')
+    json.dump({"status": "success", "message": "group_removed"}, fp=sys.stdout)
+elif proc.returncode == LDAP_NO_SUCH_OBJECT:
+    json.dump({"status": "failure", "message": "group_not_found"}, fp=sys.stdout)
+else:
+    print(proc.stdout + proc.stderr, file=sys.stderr)
+    json.dump({"status": "failure", "message": "error_unknown"}, fp=sys.stdout)
+    sys.exit(1)

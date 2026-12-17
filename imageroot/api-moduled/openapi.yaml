@@ -676,7 +676,8 @@ paths:
               $ref: '#/components/schemas/RemoveGroupRequest'
       responses:
         '200':
-          description: The group was removed
+          description: The group was removed, or the handler returned a structured
+            failure (`group_not_found` or `error_unknown`)
           content:
             application/json:
               schema:
@@ -722,7 +723,8 @@ paths:
               $ref: '#/components/schemas/RemoveUserRequest'
       responses:
         '200':
-          description: The user was removed
+          description: The user was removed, or the handler returned a structured
+            failure (`user_not_found` or `error_unknown`)
           content:
             application/json:
               schema:
@@ -1461,10 +1463,13 @@ components:
           type: string
           enum:
           - success
+          - failure
         message:
           type: string
           enum:
           - group_removed
+          - group_not_found
+          - error_unknown
     RemoveUserRequest:
       type: object
       required:
@@ -1483,7 +1488,10 @@ components:
           type: string
           enum:
           - success
+          - failure
         message:
           type: string
           enum:
           - user_removed
+          - user_not_found
+          - error_unknown

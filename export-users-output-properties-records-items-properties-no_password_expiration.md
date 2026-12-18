@@ -1,0 +1,15 @@
+# no_password_expiration Schema
+
+```txt
+http://schema.nethserver.org/openldap/export-users-output.json#/properties/records/items/properties/no_password_expiration
+```
+
+If true, the user's password will not expire
+
+| Abstract            | Extensible | Status         | Identifiable            | Custom Properties | Additional Properties | Access Restrictions | Defined In                                                                             |
+| :------------------ | :--------- | :------------- | :---------------------- | :---------------- | :-------------------- | :------------------ | :------------------------------------------------------------------------------------- |
+| Can be instantiated | No         | Unknown status | Unknown identifiability | Forbidden         | Allowed               | none                | [export-users-output.json\*](openldap/export-users-output.json "open original schema") |
+
+## no_password_expiration Type
+
+`boolean`
